@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<io.senovative.glassview.sdk.view.GlassLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginStart="16dp"
+    android:layout_marginEnd="16dp"
+    android:layout_marginBottom="14dp"
+    app:glassBlurRadius="24dp"
+    app:glassCornerRadius="28dp"
+    app:glassPreset="standard">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Plain GlassSurface"
+            android:textColor="@color/glass_on_glass"
+            android:textSize="18sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:layout_marginBottom="14dp"
+            android:text="A frosted panel you can drop any content into."
+            android:textColor="@color/glass_on_glass_muted"
+            android:textSize="14sp" />
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <io.senovative.glassview.sdk.view.GlassButton
+                android:id="@+id/btnPrimary"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="12dp"
+                android:text="Primary"
+                app:glassPreset="compact" />
+
+            <io.senovative.glassview.sdk.view.GlassButton
+                android:id="@+id/btnSecondary"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Secondary"
+                app:glassPreset="compact" />
+        </LinearLayout>
+    </LinearLayout>
+</io.senovative.glassview.sdk.view.GlassLayout>

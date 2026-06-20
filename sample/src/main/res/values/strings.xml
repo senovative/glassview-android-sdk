@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">GlassView</string>
+    <string name="example_xml">Example in XML</string>
+    <string name="example_compose">Example in Compose</string>
+    <string name="title_landing">Liquid Glass for Android</string>
+    <string name="subtitle_landing">Frosted, translucent UI — RenderEffect on API 31+, translucent fallback below.</string>
+</resources>

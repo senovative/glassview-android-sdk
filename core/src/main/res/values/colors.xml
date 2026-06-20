@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Primary: sea blue -->
+    <color name="glass_sea_blue">#0A6EBD</color>
+    <color name="glass_sea_blue_dark">#08507D</color>
+    <!-- Secondary: white -->
+    <color name="glass_white">#FFFFFFFF</color>
+    <!-- Text / icon colors on a frosted surface -->
+    <color name="glass_on_glass">#0E2A3A</color>
+    <color name="glass_on_glass_muted">#5B7180</color>
+</resources>

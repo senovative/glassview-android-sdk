@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_glass_demo"
+    android:fitsSystemWindows="false">
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/list"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@drawable/bg_glass_demo"
+        android:clipToPadding="false"
+        android:paddingTop="96dp"
+        android:paddingBottom="170dp" />
+
+    <io.senovative.glassview.sdk.view.GlassSearchView
+        android:id="@+id/search"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top"
+        android:layout_marginStart="16dp"
+        android:layout_marginTop="36dp"
+        android:layout_marginEnd="16dp"
+        android:hint="Search items"
+        app:glassBlurRadius="28dp"
+        app:glassCornerRadius="28dp"
+        app:glassRefraction="0.65"
+        app:glassPreset="floating" />
+
+    <io.senovative.glassview.sdk.view.GlassFloatingActionButton
+        android:id="@+id/fab"
+        android:layout_width="56dp"
+        android:layout_height="56dp"
+        android:layout_gravity="bottom|end"
+        android:layout_marginEnd="24dp"
+        android:layout_marginBottom="110dp"
+        android:src="@drawable/ic_add"
+        app:glassInteractive="true"
+        app:glassRefraction="0.8"
+        app:glassTouchRipple="0.9"
+        app:glassPreset="compact" />
+
+    <io.senovative.glassview.sdk.view.GlassBottomNavigationView
+        android:id="@+id/bottomNav"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom"
+        android:layout_marginStart="20dp"
+        android:layout_marginEnd="20dp"
+        android:layout_marginBottom="12dp"
+        app:glassCornerRadius="28dp"
+        app:glassMenu="@menu/bottom_nav"
+        app:glassRefraction="0.7"
+        app:glassTouchRipple="0.55"
+        app:glassPreset="floating" />
+</FrameLayout>

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Shared demo background: sea-blue gradient + light (top-left) & dark (bottom-right) regions.
+     Mirrors the Compose Modifier.glassDemoBackground() so XML & Compose pages match. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:angle="315"
+                android:startColor="#0A6EBD"
+                android:centerColor="#1593C9"
+                android:endColor="#3FC1C9"
+                android:type="linear" />
+        </shape>
+    </item>
+    <item
+        android:width="300dp"
+        android:height="300dp"
+        android:gravity="top|start">
+        <shape android:shape="oval">
+            <solid android:color="#55FFFFFF" />
+        </shape>
+    </item>
+    <item
+        android:width="260dp"
+        android:height="260dp"
+        android:gravity="bottom|end">
+        <shape android:shape="oval">
+            <solid android:color="#4408507D" />
+        </shape>
+    </item>
+</layer-list>

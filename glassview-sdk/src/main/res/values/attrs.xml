@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Shared Liquid Glass attributes for the XML/View components. -->
+    <declare-styleable name="GlassView">
+        <!-- Preset that seeds the other defaults. -->
+        <attr name="glassPreset" format="enum">
+            <enum name="standard" value="0" />
+            <enum name="compact" value="1" />
+            <enum name="floating" value="2" />
+        </attr>
+        <attr name="glassBlurRadius" format="dimension" />
+        <attr name="glassCornerRadius" format="dimension" />
+        <attr name="glassTint" format="color" />
+        <attr name="glassBorderColor" format="color" />
+        <attr name="glassBorderWidth" format="dimension" />
+        <attr name="glassSheen" format="boolean" />
+        <attr name="glassHighlightEnabled" format="boolean" />
+        <attr name="glassHighlightIntensity" format="float" />
+        <attr name="glassInteractive" format="boolean" />
+        <attr name="glassAdaptiveTint" format="boolean" />
+        <attr name="glassVibrancy" format="boolean" />
+        <attr name="glassRefraction" format="float" />
+        <attr name="glassTouchRipple" format="float" />
+        <attr name="glassRenderTier" format="enum">
+            <enum name="auto" value="0" />
+            <enum name="basic" value="1" />
+            <enum name="blur" value="2" />
+            <enum name="shader" value="3" />
+        </attr>
+    </declare-styleable>
+
+    <!-- Extra attributes for content-bearing glass components. -->
+    <declare-styleable name="GlassText">
+        <attr name="android:text" />
+        <attr name="android:hint" />
+        <attr name="android:src" />
+    </declare-styleable>
+
+    <!-- Attributes for GlassBottomNavigationView. -->
+    <declare-styleable name="GlassBottomNav">
+        <!-- A menu resource whose items (title + icon) become the destinations. -->
+        <attr name="glassMenu" format="reference" />
+    </declare-styleable>
+</resources>
