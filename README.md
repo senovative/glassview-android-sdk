@@ -61,7 +61,7 @@ version (for example `1.0.0`) or a commit hash:
 
 ```kotlin
 dependencies {
-    implementation("com.github.senovative.glassview:glassview-sdk:<version>")
+    implementation("com.github.senovative.glassview-android-sdk:glassview-sdk:<version>")
 }
 ```
 
@@ -78,7 +78,7 @@ or ConstraintLayout onto consuming applications.
 Clone the repo and include the modules directly:
 
 ```bash
-git clone https://github.com/senovative/glassview.git
+git clone https://github.com/senovative/glassview-android-sdk.git
 ```
 
 ```kotlin
