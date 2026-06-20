@@ -253,7 +253,10 @@ fun Modifier.glass(
                             maxDisplacement = 12.dp.toPx(),
                         ).asComposeRenderEffect()
                     } else {
-                        BlurEffect(blurRadius, blurRadius, TileMode.Decal)
+                        // CLAMP, not Decal: the sampled backdrop layer is exactly the surface
+                        // size, so a Decal blur fades against transparent at the edges and leaves
+                        // a dark fringe. CLAMP repeats the edge pixel so the blur stays even.
+                        BlurEffect(blurRadius, blurRadius, TileMode.Clamp)
                     }
                     blurLayer.record { translate(dx, dy) { drawLayer(bd.layer) } }
                     drawLayer(blurLayer)

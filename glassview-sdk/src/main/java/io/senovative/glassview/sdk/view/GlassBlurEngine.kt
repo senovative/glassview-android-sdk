@@ -272,7 +272,9 @@ class GlassBlurEngine(private val host: View) {
         if (useShader) {
             node.setRenderEffect(shaderEffect(w, h, radius))
         } else {
-            node.setRenderEffect(RenderEffect.createBlurEffect(radius, radius, Shader.TileMode.DECAL))
+            // CLAMP, not DECAL: the render node is sized to the host, so a DECAL blur fades to
+            // transparent at the edges and leaves a dark fringe. CLAMP repeats the edge pixel.
+            node.setRenderEffect(RenderEffect.createBlurEffect(radius, radius, Shader.TileMode.CLAMP))
         }
         val recording = node.beginRecording()
         try {

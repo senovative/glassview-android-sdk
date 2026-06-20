@@ -38,7 +38,11 @@ internal class GlassRuntimeShader {
                 val blur = RenderEffect.createBlurEffect(
                     blurRadius,
                     blurRadius,
-                    Shader.TileMode.DECAL,
+                    // CLAMP, not DECAL: the backdrop layer is only as large as the surface, so at
+                    // the edge a DECAL blur averages against transparent pixels and darkens into a
+                    // fringe (the horizontal line at the bar's bottom). CLAMP repeats the edge
+                    // pixel instead, keeping the blur even to the border.
+                    Shader.TileMode.CLAMP,
                 )
                 RenderEffect.createChainEffect(displacement, blur)
             } else {
@@ -85,7 +89,13 @@ internal class GlassRuntimeShader {
                 displacement += rippleNormal * wave * envelope * (1.0 - rippleProgress)
                     * rippleStrength * maxDisplacement;
 
-                half4 color = content.eval(coord + displacement);
+                // Sample *inward* (coord - displacement): the edge normal points outward, so
+                // coord + displacement would read past the content and the chained blur (CLAMP)
+                // would just repeat the edge, smearing it into a visible line along the bottom.
+                // Pulling inward keeps the read inside the surface and reads like glass-edge
+                // lensing. Clamp as a final guard so a corner can never sample out of bounds.
+                float2 sampleCoord = clamp(coord - displacement, float2(0.0), size);
+                half4 color = content.eval(sampleCoord);
                 float rim = edge * refraction * 0.14;
                 color.rgb += half3(rim);
                 return color;
