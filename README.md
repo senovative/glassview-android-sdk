@@ -56,12 +56,12 @@ dependencyResolutionManagement {
 }
 ```
 
-**2. Add the dependency** in your app/module `build.gradle.kts`. Replace `TAG` with a released
+**2. Add the dependency** in your app/module `build.gradle.kts`. Replace `version` with a released
 version (for example `1.0.0`) or a commit hash:
 
 ```kotlin
 dependencies {
-    implementation("com.github.senovative.glassview:glassview-sdk:TAG")
+    implementation("com.github.senovative.glassview:glassview-sdk:<version>")
 }
 ```
 
